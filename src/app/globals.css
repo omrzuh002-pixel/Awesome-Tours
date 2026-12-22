@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #12283f;
+  --color-fynbos: #3f5b45;
+  --color-terracotta: #a44a2a;
+  --color-sandstone: #d9b98c;
+  --color-offwhite: #f9f7f2;
+}
+
+@theme inline {
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-offwhite font-sans text-navy antialiased; }
+h1, h2, h3 { @apply font-serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
