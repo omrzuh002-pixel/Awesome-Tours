@@ -118,6 +118,10 @@ export const regions = [
       { name: "Cape Peninsula & Boulders Beach", text: "Coastal drives and the penguin colony at Boulders." },
       { name: "Constantia & Franschhoek wine estates", text: "Cellar tastings and long lunches in the vines." },
       { name: "Robben Island & Bo-Kaap", text: "Heritage stories from the island and the colourful streets." },
+      { name: "Kirstenbosch Gardens", text: "Botanical gardens on the slopes of Table Mountain." },
+      { name: "Chapman’s Peak", text: "A famous coastal drive with sea and cliff views, weather permitting." },
+      { name: "Hout Bay", text: "A harbour village with a beach, fresh seafood and boat trips." },
+      { name: "Stellenbosch", text: "Oak-lined streets, Cape Dutch buildings and wine estates." },
     ],
   },
   {
