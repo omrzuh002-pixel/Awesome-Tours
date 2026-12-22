@@ -5,7 +5,7 @@ import { business } from "@/data/tours";
 
 const links = [
   ["Cape Town", "#cape-town"], ["Garden Route", "#garden-route"],
-  ["Itineraries", "#itineraries"], ["About", "#about"], ["Reviews", "#reviews"],
+  ["Itineraries", "#itineraries"], ["About", "#about"], 
 ];
 
 export default function Navbar() {
