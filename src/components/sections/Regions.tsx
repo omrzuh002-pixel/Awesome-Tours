@@ -18,11 +18,7 @@ export default function Regions() {
               <ul className="mt-6 space-y-4">
                 {r.places.map((p) => (
                   <li key={p.name} className="flex gap-3">
-                    {p.photo ? (
-                      <Photo src={p.photo} className="h-20 w-28 shrink-0 rounded-lg" />
-                    ) : (
-                      <MapPin className="mt-1 shrink-0 text-terracotta" size={20} />
-                    )}
+                    <MapPin className="mt-1 shrink-0 text-terracotta" size={20} />
                     <span><strong>{p.name}.</strong> {p.text}</span>
                   </li>
                 ))}
