@@ -62,6 +62,99 @@ export const tours: Tour[] = [
       { label: "Day 3", summary: "Cliff path walk, then the coastal road home." },
     ],
   },
+
+  {
+  id: "kirstenbosch",
+  title: "Kirstenbosch Botanical Gardens",
+  categories: ["day"],
+  duration: "1 day",
+  highlights: [
+    "Beautiful botanical gardens",
+    "Views of Table Mountain",
+    "Relaxing garden walks",
+  ],
+  itinerary: [
+    {
+      label: "Morning",
+      summary: "Explore Kirstenbosch Botanical Gardens and enjoy the beautiful mountain scenery.",
+    },
+    {
+      label: "Afternoon",
+      summary: "Enjoy a relaxing walk through the gardens and take photographs.",
+    },
+  ],
+},
+  {
+    id: "hout-bay",
+    title: "Hout Bay Coastal Experience",
+    categories: ["day"],
+    duration: "1 day",
+    highlights: [
+      "Hout Bay harbour",
+      "Beautiful ocean views",
+      "Scenic coastal drive",
+    ],
+    itinerary: [
+      {
+        label: "Morning",
+        summary:
+          "Travel along the Atlantic coastline towards Hout Bay, stopping for scenic photographs.",
+      },
+      {
+        label: "Afternoon",
+        summary:
+          "Explore Hout Bay harbour and enjoy the coastal atmosphere.",
+      },
+    ],
+  },
+
+  {
+    id: "chapmans-peak",
+    title: "Chapman's Peak Scenic Drive",
+    categories: ["day"],
+    duration: "1 day",
+    highlights: [
+      "Chapman's Peak Drive",
+      "Spectacular coastal viewpoints",
+      "Photography stops",
+    ],
+    itinerary: [
+      {
+        label: "Morning",
+        summary:
+          "Enjoy a scenic drive along Chapman's Peak with stops at beautiful viewpoints.",
+      },
+      {
+        label: "Afternoon",
+        summary:
+          "Explore the surrounding coastal scenery before returning to Cape Town.",
+      },
+    ],
+  },
+
+  {
+    id: "stellenbosch",
+    title: "Stellenbosch Winelands Experience",
+    categories: ["day", "wine"],
+    duration: "1 day",
+    highlights: [
+      "Stellenbosch vineyards",
+      "Beautiful mountain scenery",
+      "Wine tasting opportunities",
+    ],
+    itinerary: [
+      {
+        label: "Morning",
+        summary:
+          "Travel to Stellenbosch and explore the historic town and surrounding vineyards.",
+      },
+      {
+        label: "Afternoon",
+        summary:
+          "Enjoy an optional wine tasting experience and a relaxing afternoon in the Winelands.",
+      },
+    ],
+  },    
 ];
 
 export const gardenRouteStops: Stop[] = [
