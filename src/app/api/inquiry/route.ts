@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   const d = {
     name: clean(body.name, 100), email: clean(body.email, 150), phone: clean(body.phone, 40),
     from: clean(body.from, 20), to: clean(body.to, 20), group: clean(body.group, 5),
-    interest: clean(body.interest, 120), budget: clean(body.budget, 40),
+    interest: Array.isArray(body.interest) ? body.interest.slice(0, 20).map((x) => clean(x, 80)).join(", ") : clean(body.interest, 200), budget: clean(body.budget, 40),
     requests: String(body.requests ?? "").trim().slice(0, 2000),
   };
   const groupNum = Number(d.group);

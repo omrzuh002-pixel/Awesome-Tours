@@ -5,7 +5,7 @@ import Faq from "@/components/sections/Faq";
 import Hero from "@/components/sections/Hero";
 import Inquiry from "@/components/sections/Inquiry";
 import Regions from "@/components/sections/Regions";
-//import Reviews from "@/components/sections/Reviews";
+// import Reviews from "@/components/sections/Reviews";
 import Services from "@/components/sections/Services";
 import Timeline from "@/components/sections/Timeline";
 import Tours from "@/components/sections/Tours";
@@ -23,7 +23,7 @@ export default function Home() {
         <Timeline />
         <Trust />
         <About />
-      {/*  <Reviews /> */}
+        {/* <Reviews /> */}
         <Faq />
         <Inquiry />
       </main>

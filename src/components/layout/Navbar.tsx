@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { business } from "@/data/tours";
+import Logo from "@/components/ui/Logo";
 
 const links = [
   ["Cape Town", "#cape-town"], ["Garden Route", "#garden-route"],
-  ["Itineraries", "#itineraries"], ["About", "#about"], 
+  ["Itineraries", "#itineraries"], ["About", "#about"],
 ];
 
 export default function Navbar() {
@@ -13,7 +13,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-navy text-offwhite">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <a href="#top" className="font-serif text-2xl">{business.name}</a>
+        <a href="#top" aria-label="Awesome Tours home"><Logo id="nav" /></a>
         <button className="lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
           {open ? <X /> : <Menu />}
         </button>

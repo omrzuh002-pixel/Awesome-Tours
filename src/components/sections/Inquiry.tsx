@@ -3,22 +3,32 @@ import { useEffect, useState } from "react";
 import { business, services, tours } from "@/data/tours";
 import FadeIn from "@/components/ui/FadeIn";
 
-type Form = { name: string; email: string; phone: string; from: string; to: string; group: string; interest: string; budget: string; requests: string; company: string };
-const empty: Form = { name: "", email: "", phone: "", from: "", to: "", group: "2", interest: "", budget: "", requests: "", company: "" };
+type Form = { name: string; email: string; phone: string; from: string; to: string; group: string; interest: string[]; budget: string; requests: string; company: string };
+const empty: Form = { name: "", email: "", phone: "", from: "", to: "", group: "2", interest: [], budget: "", requests: "", company: "" };
 const budgets = ["Budget friendly", "Mid-range", "Premium"];
+const groups = [
+  { label: "Services", items: services.map((s) => s.title) },
+  { label: "Tours", items: tours.map((t) => t.title) },
+];
 const field = "mt-1 w-full rounded-lg border border-navy/30 bg-white px-4 py-2";
 
 export default function Inquiry() {
   const [f, setF] = useState<Form>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
+  const set = (k: Exclude<keyof Form, "interest">) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
 
   useEffect(() => {
-    const on = (e: Event) => setF((p) => ({ ...p, interest: (e as CustomEvent<string>).detail }));
+    const on = (e: Event) => {
+      const t = (e as CustomEvent<string>).detail;
+      setF((p) => ({ ...p, interest: p.interest.includes(t) ? p.interest : [...p.interest, t] }));
+    };
     window.addEventListener("prefill-tour", on);
     return () => window.removeEventListener("prefill-tour", on);
   }, []);
+
+  const toggle = (item: string) =>
+    setF((p) => ({ ...p, interest: p.interest.includes(item) ? p.interest.filter((x) => x !== item) : [...p.interest, item] }));
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -64,13 +74,22 @@ export default function Inquiry() {
             <label className="block">Group size *<input type="number" min={1} max={50} className={field} value={f.group} onChange={set("group")} {...a11y("group")} />{err("group")}</label>
             <label className="block">Travel from *<input type="date" className={field} value={f.from} onChange={set("from")} {...a11y("from")} />{err("from")}</label>
             <label className="block">Travel to<input type="date" className={field} value={f.to} onChange={set("to")} {...a11y("to")} />{err("to")}</label>
-            <label className="block">Interested in
-              <select className={field} value={f.interest} onChange={set("interest")}>
-                <option value="">Not sure yet</option>
-                <optgroup label="Services">{services.map((s) => <option key={s.title}>{s.title}</option>)}</optgroup>
-                <optgroup label="Tours">{tours.map((t) => <option key={t.id}>{t.title}</option>)}</optgroup>
-              </select>
-            </label>
+            <fieldset className="sm:col-span-2">
+              <legend className="font-semibold">Interested in (choose as many as you like)</legend>
+              {groups.map((g) => (
+                <div key={g.label} className="mt-3">
+                  <p className="text-sm font-semibold text-fynbos">{g.label}</p>
+                  <div className="mt-1 grid gap-x-6 gap-y-1 sm:grid-cols-2">
+                    {g.items.map((item) => (
+                      <label key={item} className="flex items-center gap-2">
+                        <input type="checkbox" className="h-5 w-5 accent-terracotta" checked={f.interest.includes(item)} onChange={() => toggle(item)} />
+                        {item}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </fieldset>
             <label className="block">Budget
               <select className={field} value={f.budget} onChange={set("budget")}>
                 <option value="">No preference</option>
