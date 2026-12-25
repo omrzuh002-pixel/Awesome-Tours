@@ -62,6 +62,42 @@ export const tours: Tour[] = [
       { label: "Day 3", summary: "Cliff path walk, then the coastal road home." },
     ],
   },
+  {
+    id: "kirstenbosch", title: "Kirstenbosch Gardens", categories: ["day"],
+    duration: "Half day",
+    highlights: ["Botanical gardens beneath Table Mountain", "Indigenous fynbos and proteas", "Relaxed walking at your pace"],
+    itinerary: [
+      { label: "Morning", summary: "Pick up in Cape Town and drive to the gardens." },
+      { label: "Midday", summary: "Walk the garden paths, then drop off wherever suits you." },
+    ],
+  },
+  {
+    id: "chapmans-peak", title: "Chapman’s Peak Scenic Drive", categories: ["day"],
+    duration: "Half day",
+    highlights: ["Coastal cliff road", "Sea and mountain viewpoints", "Photo stops along the way"],
+    itinerary: [
+      { label: "Morning", summary: "Drive the coast road, weather permitting, with stops for photos." },
+      { label: "Midday", summary: "Return via Hout Bay or Camps Bay, as you prefer." },
+    ],
+  },
+  {
+    id: "hout-bay", title: "Hout Bay Harbour & Seals", categories: ["day", "wildlife"],
+    duration: "Half day",
+    highlights: ["Harbour village and beach", "Fresh seafood lunch", "Boat trip to the seal colony"],
+    itinerary: [
+      { label: "Morning", summary: "Drive to Hout Bay and explore the harbour." },
+      { label: "Midday", summary: "Boat trip (sea conditions permitting), then lunch by the water." },
+    ],
+  },
+  {
+    id: "stellenbosch", title: "Stellenbosch Town & Wine", categories: ["day", "wine"],
+    duration: "1 day",
+    highlights: ["Oak-lined streets and Cape Dutch buildings", "Estate wine tastings", "Long lunch in the vines"],
+    itinerary: [
+      { label: "Morning", summary: "Walk through historic Stellenbosch." },
+      { label: "Afternoon", summary: "Tastings and lunch at wine estates nearby." },
+    ],
+  },
 ];
 
 export const gardenRouteStops: Stop[] = [
@@ -119,10 +155,7 @@ export const regions = [
       { name: "Cape Peninsula & Boulders Beach", text: "Coastal drives and the penguin colony at Boulders." },
       { name: "Constantia & Franschhoek wine estates", text: "Cellar tastings and long lunches in the vines." },
       { name: "Robben Island & Bo-Kaap", text: "Heritage stories from the island and the colourful streets." },
-      { name: "Kirstenbosch Gardens", photo: "places/kirstenbosch", text: "Botanical gardens on the slopes of Table Mountain." },
-      { name: "Chapman’s Peak", photo: "places/chapmans-peak", text: "A famous coastal drive with sea and cliff views, weather permitting." },
-      { name: "Hout Bay", photo: "places/hout-bay", text: "A harbour village with a beach, fresh seafood and boat trips." },
-      { name: "Stellenbosch", photo: "places/stellenbosch", text: "Oak-lined streets, Cape Dutch buildings and wine estates." },
+    
     ],
   },
   {
